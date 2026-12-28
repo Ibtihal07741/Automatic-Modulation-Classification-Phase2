@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "PROVISIONAL: preprocessing method not yet confirmed by the validation-only comparison",
+  "dataset": {
+    "name": "RadioML RML2016.10a",
+    "file_name": "RML2016.10a_dict.pkl",
+    "size_bytes": 640919653,
+    "sha256": "b29ccc25b00d0718cd3b70ffa9158662ec83f6d9b63ffd845c7bcbe3b3096e8c",
+    "x_shape": [
+      220000,
+      2,
+      128
+    ],
+    "x_dtype": "float32",
+    "n_classes": 11,
+    "ordering": "modulations alphabetical (outer loop), SNR ascending (inner loop), 1000 frames per pair"
+  },
+  "split": {
+    "seed": 42,
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "stratified_on": "(modulation, SNR) pair",
+    "per_pair_counts": {
+      "train": 700,
+      "val": 150,
+      "test": 150
+    },
+    "sizes": {
+      "train": 154000,
+      "val": 33000,
+      "test": 33000
+    },
+    "indices_file": "split_indices.npz",
+    "indices_sorted_ascending": true,
+    "train_shuffle_seed": 42
+  },
+  "preprocessing": {
+    "method": "l2",
+    "params": {
+      "method": "l2"
+    },
+    "eps": 1e-12,
+    "available_methods": [
+      "raw",
+      "l2",
+      "standardize",
+      "l2_rms",
+      "standardize_global"
+    ],
+    "fit_on": "training subset only (only the 'standardize*' methods have fitted statistics)"
+  },
+  "label_map_file": "label_map.json"
+}
